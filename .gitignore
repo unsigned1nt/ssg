@@ -1,0 +1,46 @@
+# Generated static site
+/public/
+/demo/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Build and packaging output
+/build/
+/dist/
+*.egg-info/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+.envrc
+.secrets*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# OS metadata
+.DS_Store
+._*
+.AppleDouble
+Thumbs.db

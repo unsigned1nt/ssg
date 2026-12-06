@@ -1,0 +1,212 @@
+:root {
+    --bg: #ffffff;
+    --bg-elevated: #f5f6f7;
+    --text: #242629;
+    --text-muted: #696f76;
+    --accent: #2563a8;
+    --accent-2: #55708d;
+    --border: #e4e7eb;
+    --selection: #dceafb;
+    --note: #6b7280;
+    --tip: #38765a;
+    --warning: #a84e43;
+    --theorem: #8a6b2d;
+    --define: #456b8a;
+    --content-width: 42rem;
+    --gutter-width: 13rem;
+    --gutter-gap: 2.25rem;
+    --side-padding: 1.5rem;
+    --font-serif: "STIX Two Text", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #151719;
+        --bg-elevated: #1e2226;
+        --text: #e7e9ec;
+        --text-muted: #a3aab2;
+        --accent: #8ab4e8;
+        --accent-2: #9bb3ca;
+        --border: #30363d;
+        --selection: #263d56;
+        --note: #a3aab2;
+        --tip: #8bc6a3;
+        --warning: #e49a8f;
+        --theorem: #d7bd7d;
+        --define: #9dbbd6;
+        color-scheme: dark;
+    }
+}
+
+:root[data-theme="light"] {
+    --bg: #ffffff;
+    --bg-elevated: #f5f6f7;
+    --text: #242629;
+    --text-muted: #696f76;
+    --accent: #2563a8;
+    --accent-2: #55708d;
+    --border: #e4e7eb;
+    --selection: #dceafb;
+    --note: #6b7280;
+    --tip: #38765a;
+    --warning: #a84e43;
+    --theorem: #8a6b2d;
+    --define: #456b8a;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --bg: #151719;
+    --bg-elevated: #1e2226;
+    --text: #e7e9ec;
+    --text-muted: #a3aab2;
+    --accent: #8ab4e8;
+    --accent-2: #9bb3ca;
+    --border: #30363d;
+    --selection: #263d56;
+    --note: #a3aab2;
+    --tip: #8bc6a3;
+    --warning: #e49a8f;
+    --theorem: #d7bd7d;
+    --define: #9dbbd6;
+    color-scheme: dark;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+::selection {
+    background: var(--selection);
+    color: var(--text);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 100%;
+    padding: 0.25rem 0;
+    margin: 0 0 4rem;
+    font-family: var(--font-sans);
+}
+
+.site-header .wordmark {
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-left: auto;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.site-header nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.site-header nav a:hover {
+    color: var(--accent);
+}
+
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+#theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--bg-elevated);
+}
+
+#theme-toggle svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+}
+
+#theme-toggle .icon-dark,
+:root[data-theme="dark"] #theme-toggle .icon-light {
+    display: none;
+}
+
+:root[data-theme="dark"] #theme-toggle .icon-dark {
+    display: block;
+}
+
+@media (max-width: 30rem) {
+    :root {
+        --side-padding: 1.25rem;
+    }
+
+    #theme-toggle .label {
+        display: none;
+    }
+
+    .site-header {
+        gap: 0.8rem;
+        margin-bottom: 3rem;
+    }
+
+    .site-header nav {
+        gap: 0.9rem;
+        font-size: 0.78rem;
+    }
+
+    .site-header .wordmark {
+        font-size: 0.9rem;
+    }
+
+    #theme-toggle {
+        padding: 0.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

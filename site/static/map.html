@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ site_root }}styles/shared.css">
+<link rel="stylesheet" href="{{ site_root }}styles/page.css">
+</head>
+<body>
+{{ include "components/header.html" }}
+
+<main>
+  <article class="archive-page">
+    <h1>Articles</h1>
+    <p class="page-intro">Browse and search all my writing.</p>
+    <label class="page-search">
+      <span>Search articles</span>
+      <input type="search" id="page-search" placeholder="Search by title or topic..." autocomplete="off">
+    </label>
+    {{ content }}
+  </article>
+</main>
+
+<footer>
+  <a href="{{ site_root }}index.html">Back to home</a>
+</footer>
+<script>
+  const search = document.querySelector('#page-search');
+  const pages = document.querySelector('.page-list');
+
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    pages.querySelectorAll('.page-entry').forEach((article) => {
+      article.hidden = query && !`${article.dataset.title} ${article.dataset.search} ${article.textContent}`.toLowerCase().includes(query);
+    });
+  });
+</script>
+</body>
+</html>

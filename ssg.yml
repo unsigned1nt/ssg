@@ -1,0 +1,5 @@
+site: site
+pages: site/pages
+static: site/static
+template: site/templates/page.html
+output: public

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Michael Zegar writes about mathematics, AI, and whatever catches his curiosity.">
+<title>Michael Zegar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/shared.css">
+<link rel="stylesheet" href="styles/page.css">
+</head>
+<body>
+{{ include "components/header.html" }}
+
+<main>
+  <article class="home-page">
+    <section class="home-intro" aria-labelledby="home-title">
+      <p class="eyebrow">A personal notebook from Warsaw</p>
+      <h1 id="home-title">Michael Zegar<span aria-hidden="true">.</span></h1>
+      <p class="page-intro">Mathematics, AI, and the ideas that make me pause.</p>
+      <p class="home-context">I’m based in Warsaw, Poland, and will begin studying at MIMUW in October 2026. This is my corner of the internet for things I’m learning, thinking through, and excited to share.</p>
+      <p class="home-topics" aria-label="Topics I write about">
+        <span>mathematics</span>
+        <span>artificial intelligence</span>
+        <span>and other curiosities</span>
+      </p>
+      <a class="home-cta" href="#writing">Explore the writing <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="home-section" id="writing" aria-labelledby="writing-title">
+      <div class="section-heading">
+        <p class="eyebrow">Field notes</p>
+        <h2 id="writing-title">Writing</h2>
+        <p>Ideas, explanations, and interesting things I’ve found along the way.</p>
+      </div>
+      {{ articles }}
+      <p class="archive-link"><a href="map.html">Browse and search all articles <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section class="home-section about-section" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="eyebrow">A little about me</p>
+        <h2 id="about-title">Curious by nature.</h2>
+      </div>
+      <p>I like exploring mathematics, learning new things, and making difficult ideas feel a little more approachable. I’m also interested in AI and the questions it opens up. I offer private mathematics lessons too; if you’re looking for one-to-one support, you’re welcome to get in touch.</p>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <span>Made with curiosity in Warsaw.</span>
+  <a href="map.html">All articles <span aria-hidden="true">→</span></a>
+</footer>
+</body>
+</html>
